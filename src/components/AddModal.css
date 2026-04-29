@@ -1,0 +1,84 @@
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+  padding: 20px;
+}
+.modal {
+  background: #15151f;
+  border: 1px solid var(--border-h);
+  border-radius: var(--r3);
+  width: 100%; max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 28px 0;
+}
+.modal-header h2 { font-size: 20px; font-weight: 700; }
+.modal-close {
+  background: var(--card); border: 1px solid var(--border); color: var(--txt2);
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 13px; transition: var(--tr);
+}
+.modal-close:hover { background: var(--card-h); color: var(--txt); }
+.modal-form { padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 18px; }
+.field-group { display: flex; flex-direction: column; gap: 8px; }
+.field-group label { font-size: 12px; font-weight: 600; color: var(--txt2); text-transform: uppercase; letter-spacing: 0.06em; }
+.field-group input, .field-group select {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--r1);
+  color: var(--txt); padding: 11px 14px; font-size: 14px; transition: var(--tr); outline: none;
+}
+.field-group input:focus, .field-group select:focus {
+  border-color: var(--purple); box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
+}
+.field-group select { cursor: pointer; }
+.row-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.autocomplete-wrap { position: relative; }
+.suggestions {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+  background: #1a1a28; border: 1px solid var(--border-h);
+  border-radius: var(--r1); overflow: hidden; z-index: 10;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.suggestion-item {
+  width: 100%; background: transparent; border: none; color: var(--txt);
+  padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+  cursor: pointer; text-align: left; font-size: 14px; transition: var(--tr);
+}
+.suggestion-item:hover { background: var(--card-h); }
+.sug-cat { margin-left: auto; font-size: 11px; color: var(--txt3); }
+.cat-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.cat-btn {
+  padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border); background: transparent; color: var(--txt2);
+  cursor: pointer; transition: var(--tr);
+}
+.cat-btn:hover { border-color: var(--purple); color: var(--purple); }
+.cat-btn.active { background: rgba(139,92,246,0.2); border-color: var(--purple); color: var(--purple); }
+.modal-actions { display: flex; gap: 12px; margin-top: 4px; }
+.btn-cancel {
+  flex: 1; padding: 12px; border-radius: var(--r1); border: 1px solid var(--border);
+  background: transparent; color: var(--txt2); cursor: pointer; font-size: 14px; font-weight: 500;
+  transition: var(--tr);
+}
+.btn-cancel:hover { background: var(--card); color: var(--txt); }
+.btn-add {
+  flex: 2; padding: 12px; border-radius: var(--r1); border: none;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: #fff; cursor: pointer; font-size: 14px; font-weight: 600;
+  transition: var(--tr);
+}
+.btn-add:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(139,92,246,0.35); }
+@keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+@keyframes modalIn {
+  from { opacity:0; transform: scale(0.92) translateY(20px); }
+  to { opacity:1; transform: scale(1) translateY(0); }
+}

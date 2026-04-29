@@ -1,0 +1,51 @@
+.sub-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  transition: var(--tr);
+  animation: slideUp 0.4s ease both;
+}
+.sub-card:hover {
+  background: var(--card-h);
+  border-color: var(--border-h);
+  transform: translateX(4px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+.sub-card-accent {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  border-radius: 3px 0 0 3px;
+}
+.sub-avatar {
+  width: 44px; height: 44px; border-radius: var(--r1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.sub-info { flex: 1; min-width: 0; }
+.sub-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sub-name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub-cat-pill { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+.sub-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.sub-cycle { font-size: 12px; color: var(--txt3); }
+.renew-tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 8px; }
+.tag-red { background: rgba(239,68,68,0.2); color: #ef4444; }
+.tag-amber { background: rgba(245,158,11,0.2); color: #f59e0b; }
+.tag-yellow { background: rgba(234,179,8,0.15); color: #eab308; }
+.tag-muted { background: rgba(255,255,255,0.06); color: var(--txt3); }
+.sub-note { font-size: 11px; color: var(--txt3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.sub-price { font-size: 17px; font-weight: 700; color: var(--txt); white-space: nowrap; }
+.sub-price span { font-size: 12px; font-weight: 400; color: var(--txt2); }
+.sub-monthly { font-size: 11px; color: var(--txt3); }
+.delete-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--txt3);
+  width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; font-size: 10px; transition: var(--tr); margin-top: 2px;
+}
+.delete-btn:hover { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #ef4444; }
+@keyframes slideUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
