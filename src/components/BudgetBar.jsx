@@ -29,19 +29,20 @@ export default function BudgetBar({ spent, budget, onBudgetChange }) {
     if (e.key === 'Escape') setEditing(false);
   }
 
-  const pct = budget > 0 ? Math.min((spent / budget) * 100, 100) : 0;
-  const over = budget > 0 && spent > budget;
-  const near = budget > 0 && !over && pct >= 80;
-  const remaining = budget > 0 ? budget - spent : null;
+  const displayBudget = budget > 0 ? budget * currency.rate : 0;
+  const pct = displayBudget > 0 ? Math.min((spent / displayBudget) * 100, 100) : 0;
+  const over = displayBudget > 0 && spent > displayBudget;
+  const near = displayBudget > 0 && !over && pct >= 80;
+  const remaining = displayBudget > 0 ? displayBudget - spent : null;
 
   let statusText = '';
   if (budget > 0) {
-    if (over)       statusText = `${fmt(spent - budget)} over budget`;
-    else if (near)  statusText = `${fmt(remaining)} left — almost there!`;
-    else            statusText = `${fmt(remaining)} remaining`;
+    if (over)       statusText = `${fmt(spent - displayBudget, false, currency.code)} over budget`;
+    else if (near)  statusText = `${fmt(remaining, false, currency.code)} left — almost there!`;
+    else            statusText = `${fmt(remaining, false, currency.code)} remaining`;
   }
 
-  const budgetInLocal = budget > 0 ? fmt(budget) : null;
+  const budgetInLocal = displayBudget > 0 ? fmt(displayBudget, false, currency.code) : null;
 
   return (
     <div className={`budget-bar-card ${over ? 'over' : near ? 'near' : ''}`}>
@@ -56,7 +57,7 @@ export default function BudgetBar({ spent, budget, onBudgetChange }) {
         </div>
 
         <div className="budget-right">
-          <span className="spent-label">{fmt(spent)}</span>
+          <span className="spent-label">{fmt(spent, false, currency.code)}</span>
           <span className="budget-sep">/</span>
           {editing ? (
             <div className="budget-edit-wrap">
@@ -82,7 +83,7 @@ export default function BudgetBar({ spent, budget, onBudgetChange }) {
         </div>
       </div>
 
-      {budget > 0 && (
+      {displayBudget > 0 && (
         <div className="progress-track">
           <div
             className={`progress-fill ${over ? 'fill-red' : near ? 'fill-amber' : 'fill-green'}`}
@@ -92,7 +93,7 @@ export default function BudgetBar({ spent, budget, onBudgetChange }) {
         </div>
       )}
 
-      {budget === 0 && (
+      {displayBudget === 0 && (
         <p className="budget-hint">Click <strong>Set budget</strong> to define your monthly limit in {currency.code}</p>
       )}
     </div>

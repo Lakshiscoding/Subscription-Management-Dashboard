@@ -9,8 +9,9 @@ function daysUntil(dateStr) {
   return Math.ceil(diff / (1000 * 60 * 60 * 24));
 }
 
-export default function SubCard({ sub, onDelete, style }) {
+export default function SubCard({ sub, onEdit, onDelete, style }) {
   const { fmt } = useCurrency();
+  const sourceCurrencyCode = sub.currencyCode || 'USD';
   const monthly = toMonthly(sub.price, sub.cycle);
   const days = daysUntil(sub.renewDate);
   const catColor = CATEGORY_COLORS[sub.category] || '#8b5cf6';
@@ -47,12 +48,15 @@ export default function SubCard({ sub, onDelete, style }) {
       </div>
       <div className="sub-right">
         <div className="sub-price">
-          {fmt(sub.price)}<span>/{cycleSuffix}</span>
+          {fmt(sub.price, false, sourceCurrencyCode)}<span>/{cycleSuffix}</span>
         </div>
         {sub.cycle !== 'Monthly' && (
-          <div className="sub-monthly">{fmt(monthly)}/mo</div>
+          <div className="sub-monthly">{fmt(monthly, false, sourceCurrencyCode)}/mo</div>
         )}
-        <button className="delete-btn" onClick={() => onDelete(sub.id)} title="Remove">✕</button>
+        <div className="sub-actions">
+          <button className="edit-btn" onClick={() => onEdit(sub)} title="Edit subscription">✏️</button>
+          <button className="delete-btn" onClick={() => onDelete(sub.id)} title="Remove subscription">✕</button>
+        </div>
       </div>
     </div>
   );

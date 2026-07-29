@@ -1,4 +1,19 @@
 export const POPULAR_SERVICES = [
+  { name:"DaVinci Resolve", color:"#00A6D6", emoji:"🎞️", category:"Video Editing" },
+  { name:"Adobe Premiere Pro", color:"#9999FF", emoji:"🎬", category:"Video Editing" },
+  { name:"Final Cut Pro", color:"#6B5B95", emoji:"✂️", category:"Video Editing" },
+  { name:"Maxon Cinema 4D", color:"#0055FF", emoji:"🧊", category:"CGI & 3D" },
+  { name:"Autodesk Maya", color:"#0696D7", emoji:"📐", category:"CGI & 3D" },
+  { name:"Blender Studio", color:"#EA7600", emoji:"🔮", category:"CGI & 3D" },
+  { name:"Foundry Nuke", color:"#F5A623", emoji:"💥", category:"Visual Production" },
+  { name:"Adobe After Effects", color:"#00005B", emoji:"✨", category:"Visual Production" },
+  { name:"Unreal Engine", color:"#222222", emoji:"⚔️", category:"Visual Production" },
+  { name:"Pro Tools", color:"#722ED1", emoji:"🎙️", category:"Audio Production" },
+  { name:"AWS Cloud", color:"#FF9900", emoji:"☁️", category:"Cloud Infrastructure" },
+  { name:"Vercel", color:"#000000", emoji:"🚀", category:"Cloud Infrastructure" },
+  { name:"Semrush", color:"#FF642D", emoji:"📈", category:"Marketing & PR" },
+  { name:"QuickBooks", color:"#2CA01C", emoji:"📊", category:"Finance & Legal" },
+  { name:"Deel HR", color:"#1B35FF", emoji:"🌐", category:"HR & Operations" },
   { name:"Netflix", color:"#E50914", emoji:"🎬", category:"Streaming" },
   { name:"Spotify", color:"#1DB954", emoji:"🎵", category:"Music" },
   { name:"Apple Music", color:"#FA233B", emoji:"🍎", category:"Music" },
@@ -30,13 +45,45 @@ export const POPULAR_SERVICES = [
   { name:"Midjourney", color:"#8B5CF6", emoji:"🎨", category:"AI" },
 ];
 
-export const CATEGORIES = ["All","Streaming","Music","Gaming","Productivity","Storage","Design","Security","Wellness","Education","Shopping","Developer","Career","AI","Other"];
+export const CATEGORIES = [
+  "All",
+  "Video Editing",
+  "CGI & 3D",
+  "Visual Production",
+  "Audio Production",
+  "Marketing & PR",
+  "Cloud Infrastructure",
+  "Finance & Legal",
+  "HR & Operations",
+  "Design",
+  "Productivity",
+  "Developer",
+  "AI",
+  "Storage",
+  "Security",
+  "Streaming",
+  "Music",
+  "Gaming",
+  "Education",
+  "Shopping",
+  "Career",
+  "Wellness",
+  "Other"
+];
 
 export const CATEGORY_COLORS = {
-  Streaming:"#E50914", Music:"#1DB954", Gaming:"#107C10", Productivity:"#D83B01",
-  Storage:"#4285F4", Design:"#F24E1E", Security:"#4687FF", Wellness:"#F47D31",
-  Education:"#58CC02", Shopping:"#00A8E0", Developer:"#6e40c9", Career:"#0A66C2",
-  AI:"#10A37F", Other:"#8b5cf6",
+  "Video Editing": "#FF5722",
+  "CGI & 3D": "#9C27B0",
+  "Visual Production": "#E91E63",
+  "Audio Production": "#00BCD4",
+  "Marketing & PR": "#FF9800",
+  "Cloud Infrastructure": "#03A9F4",
+  "Finance & Legal": "#4CAF50",
+  "HR & Operations": "#673AB7",
+  Streaming: "#E50914", Music: "#1DB954", Gaming: "#107C10", Productivity: "#D83B01",
+  Storage: "#4285F4", Design: "#F24E1E", Security: "#4687FF", Wellness: "#F47D31",
+  Education: "#58CC02", Shopping: "#00A8E0", Developer: "#6e40c9", Career: "#0A66C2",
+  AI: "#10A37F", Other: "#8b5cf6",
 };
 
 export const BILLING_CYCLES = ["Monthly","Yearly","Weekly","Quarterly"];

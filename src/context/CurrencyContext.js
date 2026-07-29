@@ -6,6 +6,10 @@ const CurrencyContext = createContext(null);
 const RATES_CACHE_KEY = 'subtracker_rates_cache';
 const RATES_TTL_MS = 60 * 60 * 1000; 
 
+function getCurrencyByCode(code) {
+  return CURRENCIES.find(c => c.code === code) || DEFAULT_CURRENCY;
+}
+
 function loadCachedRates() {
   try {
     const raw = localStorage.getItem(RATES_CACHE_KEY);
@@ -85,12 +89,17 @@ export function CurrencyProvider({ children }) {
     localStorage.setItem('subtracker_currency', JSON.stringify({ ...fresh }));
   }
 
-  function fmt(usdAmount, compact = false) {
-    return formatCurrency(usdAmount, currency, compact);
+  function toDisplayAmount(amount, sourceCurrencyCode = 'USD') {
+    const sourceCurrency = getCurrencyByCode(sourceCurrencyCode);
+    return (amount * currency.rate) / sourceCurrency.rate;
+  }
+
+  function fmt(amount, compact = false, sourceCurrencyCode = 'USD') {
+    return formatCurrency(amount, currency, compact, getCurrencyByCode(sourceCurrencyCode));
   }
 
   return (
-    <CurrencyContext.Provider value={{ currency, changeCurrency, fmt, rateStatus }}>
+    <CurrencyContext.Provider value={{ currency, changeCurrency, fmt, toDisplayAmount, rateStatus }}>
       {children}
     </CurrencyContext.Provider>
   );

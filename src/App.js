@@ -17,7 +17,7 @@ const DEMO_SUBS = [
 ];
 
 function Dashboard() {
-  const { fmt } = useCurrency();
+  const { currency, fmt, toDisplayAmount } = useCurrency();
   const [subs, setSubs] = useState(() => {
     try {
       const saved = localStorage.getItem('subtracker_v2');
@@ -29,6 +29,7 @@ function Dashboard() {
     return saved ? parseFloat(saved) : 0;
   });
   const [showModal, setShowModal] = useState(false);
+  const [editingSub, setEditingSub] = useState(null);
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [sortBy, setSortBy] = useState('name');
@@ -50,6 +51,18 @@ function Dashboard() {
   function addSub(sub) {
     setSubs(prev => [sub, ...prev]);
     setShowModal(false);
+    setEditingSub(null);
+  }
+
+  function updateSub(updatedSub) {
+    setSubs(prev => prev.map(s => s.id === updatedSub.id ? updatedSub : s));
+    setShowModal(false);
+    setEditingSub(null);
+  }
+
+  function handleEdit(sub) {
+    setEditingSub(sub);
+    setShowModal(true);
   }
 
   function deleteSub(id) {
@@ -57,12 +70,14 @@ function Dashboard() {
   }
 
   const totalMonthly = useMemo(() =>
-    subs.reduce((acc, s) => acc + toMonthly(s.price, s.cycle), 0), [subs]);
+    subs.reduce((acc, s) => acc + toDisplayAmount(toMonthly(s.price, s.cycle), s.currencyCode || 'USD'), 0), [subs, toDisplayAmount]);
   const totalYearly = totalMonthly * 12;
   const avgCost = subs.length ? totalMonthly / subs.length : 0;
+  const displayBudget = budget > 0 ? budget * currency.rate : 0;
   const mostExpensive = subs.reduce((top, s) => {
-    const m = toMonthly(s.price, s.cycle);
-    return m > toMonthly(top?.price || 0, top?.cycle || 'Monthly') ? s : top;
+    const m = toDisplayAmount(toMonthly(s.price, s.cycle), s.currencyCode || 'USD');
+    const topMonthly = top ? toDisplayAmount(toMonthly(top.price, top.cycle), top.currencyCode || 'USD') : 0;
+    return m > topMonthly ? s : top;
   }, null);
 
   const filtered = useMemo(() => {
@@ -71,11 +86,15 @@ function Dashboard() {
       const matchCat = activeCategory === 'All' || s.category === activeCategory;
       return matchSearch && matchCat;
     });
-    if (sortBy === 'price') list = [...list].sort((a, b) => toMonthly(b.price, b.cycle) - toMonthly(a.price, a.cycle));
+    if (sortBy === 'price') list = [...list].sort((a, b) => {
+      const aValue = toDisplayAmount(toMonthly(a.price, a.cycle), a.currencyCode || 'USD');
+      const bValue = toDisplayAmount(toMonthly(b.price, b.cycle), b.currencyCode || 'USD');
+      return bValue - aValue;
+    });
     else if (sortBy === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
     else if (sortBy === 'recent') list = [...list].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     return list;
-  }, [subs, search, activeCategory, sortBy]);
+  }, [subs, search, activeCategory, sortBy, toDisplayAmount]);
 
   const usedCategories = ['All', ...CATEGORIES.filter(c => c !== 'All' && subs.some(s => s.category === c))];
 
@@ -92,7 +111,7 @@ function Dashboard() {
         </div>
         <div className="header-actions">
           <CurrencySelector />
-          <button className="add-btn" onClick={() => setShowModal(true)}>
+          <button className="add-btn" onClick={() => { setEditingSub(null); setShowModal(true); }}>
             <span className="add-btn-icon">+</span>
             Add Subscription
           </button>
@@ -100,22 +119,20 @@ function Dashboard() {
       </header>
 
       <main className="app-main">
-        {}
-        {budget > 0 && totalMonthly > budget && !dismissedWarning && (
+        {budget > 0 && totalMonthly > displayBudget && !dismissedWarning && (
           <div className="warning-banner">
             <span className="warning-icon">🚨</span>
             <div className="warning-text">
-              <strong>Budget exceeded!</strong> You're spending <strong>{fmt(totalMonthly)}/mo</strong> — that's <strong>{fmt(totalMonthly - budget)}</strong> over your <strong>{fmt(budget)}</strong> limit.
+              <strong>Budget exceeded!</strong> You're spending <strong>{fmt(totalMonthly, false, currency.code)}/mo</strong> — that's <strong>{fmt(totalMonthly - displayBudget, false, currency.code)}</strong> over your <strong>{fmt(displayBudget, false, currency.code)}</strong> limit.
             </div>
             <button className="warning-dismiss" onClick={() => setDismissedWarning(true)}>✕</button>
           </div>
         )}
-        {}
         <section className="stats-grid">
           <StatCard
             label="Monthly Spend"
-            value={fmt(totalMonthly)}
-            sub={`${fmt(totalYearly)} / year`}
+            value={fmt(totalMonthly, false, currency.code)}
+            sub={`${fmt(totalYearly, false, currency.code)} / year`}
             icon="💰"
             gradient="linear-gradient(135deg,#8b5cf6,#ec4899)"
             delay={0}
@@ -130,7 +147,7 @@ function Dashboard() {
           />
           <StatCard
             label="Avg per Sub"
-            value={fmt(avgCost)}
+            value={fmt(avgCost, false, currency.code)}
             sub="per month"
             icon="📊"
             gradient="linear-gradient(135deg,#10b981,#06b6d4)"
@@ -140,22 +157,19 @@ function Dashboard() {
             label={budget > 0 ? 'Budget Left' : 'Most Expensive'}
             value={
               budget > 0
-                ? (totalMonthly > budget ? `−${fmt(totalMonthly - budget)}` : fmt(budget - totalMonthly))
-                : (mostExpensive ? fmt(toMonthly(mostExpensive.price, mostExpensive.cycle)) : '—')
+                ? (totalMonthly > displayBudget ? `−${fmt(totalMonthly - displayBudget, false, currency.code)}` : fmt(displayBudget - totalMonthly, false, currency.code))
+                : (mostExpensive ? fmt(toMonthly(mostExpensive.price, mostExpensive.cycle), false, mostExpensive.currencyCode || 'USD') : '—')
             }
-            sub={budget > 0 ? (totalMonthly > budget ? '⚠️ Over budget!' : 'of budget left') : (mostExpensive?.name || 'None')}
-            icon={budget > 0 ? (totalMonthly > budget ? '🚨' : '✅') : '🏆'}
-            gradient={budget > 0 && totalMonthly > budget ? 'linear-gradient(135deg,#ef4444,#ec4899)' : 'linear-gradient(135deg,#f59e0b,#ef4444)'}
+            sub={budget > 0 ? (totalMonthly > displayBudget ? '⚠️ Over budget!' : 'of budget left') : (mostExpensive?.name || 'None')}
+            icon={budget > 0 ? (totalMonthly > displayBudget ? '🚨' : '✅') : '🏆'}
+            gradient={budget > 0 && totalMonthly > displayBudget ? 'linear-gradient(135deg,#ef4444,#ec4899)' : 'linear-gradient(135deg,#f59e0b,#ef4444)'}
             delay={240}
           />
         </section>
 
-        {}
         <BudgetBar spent={totalMonthly} budget={budget} onBudgetChange={handleBudgetChange} />
 
-        {}
         <div className="content-grid">
-          {}
           <aside className="sidebar">
             <SpendChart subs={subs} />
             {subs.length === 0 && (
@@ -166,9 +180,7 @@ function Dashboard() {
             )}
           </aside>
 
-          {}
           <section className="list-section">
-            {}
             <div className="filters-bar">
               <div className="search-wrap">
                 <span className="search-icon">🔍</span>
@@ -187,7 +199,6 @@ function Dashboard() {
               </select>
             </div>
 
-            {}
             <div className="cat-tabs">
               {usedCategories.map(c => (
                 <button
@@ -203,7 +214,6 @@ function Dashboard() {
               ))}
             </div>
 
-            {}
             <div className="sub-list">
               {filtered.length === 0 ? (
                 <div className="empty-state">
@@ -211,7 +221,7 @@ function Dashboard() {
                   <h3>No subscriptions found</h3>
                   <p>{search ? `No results for "${search}"` : 'Add your first subscription!'}</p>
                   {!search && (
-                    <button className="empty-add-btn" onClick={() => setShowModal(true)}>+ Add Now</button>
+                    <button className="empty-add-btn" onClick={() => { setEditingSub(null); setShowModal(true); }}>+ Add Now</button>
                   )}
                 </div>
               ) : (
@@ -219,6 +229,7 @@ function Dashboard() {
                   <SubCard
                     key={sub.id}
                     sub={sub}
+                    onEdit={handleEdit}
                     onDelete={deleteSub}
                     style={{ animationDelay: `${i * 50}ms` }}
                   />
@@ -229,7 +240,14 @@ function Dashboard() {
         </div>
       </main>
 
-      {showModal && <AddModal onAdd={addSub} onClose={() => setShowModal(false)} />}
+      {showModal && (
+        <AddModal
+          initialSub={editingSub}
+          onAdd={addSub}
+          onUpdate={updateSub}
+          onClose={() => { setShowModal(false); setEditingSub(null); }}
+        />
+      )}
     </div>
   );
 }

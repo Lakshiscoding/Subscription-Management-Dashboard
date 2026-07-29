@@ -63,6 +63,92 @@
 }
 .cat-btn:hover { border-color: var(--purple); color: var(--purple); }
 .cat-btn.active { background: rgba(139,92,246,0.2); border-color: var(--purple); color: var(--purple); }
+.custom-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.date-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r1);
+  transition: var(--tr);
+  padding: 0 12px;
+}
+.date-input-wrap:focus-within {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+.date-icon {
+  font-size: 15px;
+  margin-right: 8px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.custom-date-input {
+  flex: 1;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--txt) !important;
+  padding: 10px 0 !important;
+  font-size: 13px;
+  font-family: inherit;
+  color-scheme: dark;
+  cursor: pointer;
+}
+.custom-date-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(1) saturate(5) hue-rotate(220deg);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  padding: 4px;
+  border-radius: 4px;
+}
+.custom-date-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  transform: scale(1.15);
+  background: rgba(139, 92, 246, 0.2);
+}
+.date-clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--txt3);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px;
+  border-radius: 50%;
+  transition: var(--tr);
+  margin-left: 4px;
+}
+.date-clear-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+}
+.date-presets {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.preset-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--txt2);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: var(--tr);
+}
+.preset-btn:hover {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: var(--purple);
+  color: var(--purple);
+}
 .modal-actions { display: flex; gap: 12px; margin-top: 4px; }
 .btn-cancel {
   flex: 1; padding: 12px; border-radius: var(--r1); border: 1px solid var(--border);

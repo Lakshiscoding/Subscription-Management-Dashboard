@@ -1,16 +1,17 @@
 import React from 'react';
-import { CATEGORY_COLORS } from '../data/services';
+import { CATEGORY_COLORS, toMonthly } from '../data/services';
 import { useCurrency } from '../context/CurrencyContext';
 import './SpendChart.css';
 
 export default function SpendChart({ subs }) {
-  const { fmt } = useCurrency();
+  const { currency, fmt, toDisplayAmount } = useCurrency();
   if (!subs.length) return null;
 
   const byCategory = {};
   subs.forEach(s => {
-    const monthly = s.cycle === 'Yearly' ? s.price / 12 : s.cycle === 'Weekly' ? s.price * 4.33 : s.cycle === 'Quarterly' ? s.price / 3 : s.price;
-    byCategory[s.category] = (byCategory[s.category] || 0) + monthly;
+    const monthly = toMonthly(s.price, s.cycle);
+    const displayedMonthly = toDisplayAmount(monthly, s.currencyCode || 'USD');
+    byCategory[s.category] = (byCategory[s.category] || 0) + displayedMonthly;
   });
 
   const total = Object.values(byCategory).reduce((a, b) => a + b, 0);
@@ -36,7 +37,7 @@ export default function SpendChart({ subs }) {
         <div className="donut-wrap">
           <div className="donut" style={{ background: `conic-gradient(${conicParts})` }} />
           <div className="donut-center">
-            <div className="donut-total">{fmt(total, true)}</div>
+            <div className="donut-total">{fmt(total, true, currency.code)}</div>
             <div className="donut-label">/ month</div>
           </div>
         </div>
@@ -45,7 +46,7 @@ export default function SpendChart({ subs }) {
             <div className="legend-item" key={s.cat}>
               <span className="legend-dot" style={{ background: s.color }} />
               <span className="legend-cat">{s.cat}</span>
-              <span className="legend-val">{fmt(s.val)}</span>
+              <span className="legend-val">{fmt(s.val, false, currency.code)}</span>
               <span className="legend-pct">{s.pct.toFixed(0)}%</span>
             </div>
           ))}

@@ -42,10 +42,22 @@
 .sub-price { font-size: 17px; font-weight: 700; color: var(--txt); white-space: nowrap; }
 .sub-price span { font-size: 12px; font-weight: 400; color: var(--txt2); }
 .sub-monthly { font-size: 11px; color: var(--txt3); }
+.sub-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.edit-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--txt3);
+  width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; font-size: 11px; transition: var(--tr);
+}
+.edit-btn:hover { background: rgba(139,92,246,0.15); border-color: #8b5cf6; color: #8b5cf6; }
 .delete-btn {
   background: transparent; border: 1px solid var(--border); color: var(--txt3);
   width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center;
-  justify-content: center; cursor: pointer; font-size: 10px; transition: var(--tr); margin-top: 2px;
+  justify-content: center; cursor: pointer; font-size: 10px; transition: var(--tr);
 }
 .delete-btn:hover { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #ef4444; }
 @keyframes slideUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }

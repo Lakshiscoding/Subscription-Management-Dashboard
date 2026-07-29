@@ -54,8 +54,9 @@ export const CURRENCIES = [
 
 export const DEFAULT_CURRENCY = CURRENCIES[0]; 
 
-export function formatCurrency(usdAmount, currency, compact = false) {
-  const converted = usdAmount * currency.rate;
+export function formatCurrency(amount, currency, compact = false, sourceCurrency = DEFAULT_CURRENCY) {
+  const sourceRate = sourceCurrency?.rate ?? DEFAULT_CURRENCY.rate;
+  const converted = (amount * currency.rate) / sourceRate;
 
   const noDecimals = ["JPY","KRW","VND","IDR","HUF","CLP","COP","ARS","NGN","PKR","BDT"];
   const fractionDigits = noDecimals.includes(currency.code) ? 0 : 2;
@@ -69,7 +70,6 @@ export function formatCurrency(usdAmount, currency, compact = false) {
       notation: compact ? "compact" : "standard",
     }).format(converted);
   } catch {
-
     return `${currency.symbol}${converted.toFixed(fractionDigits)}`;
   }
 }
