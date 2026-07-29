@@ -1,3 +1,4 @@
+// Subscription Management Dashboard Main Application Component
 import React, { useState, useEffect, useMemo } from 'react';
 import StatCard from './components/StatCard';
 import SubCard from './components/SubCard';
